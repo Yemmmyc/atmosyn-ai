@@ -1,193 +1,292 @@
 # ATMOSYN — Environmental Intelligence. Everywhere.
 
-**Google `#BuildHybridAI 2026` Hackathon Submission**
+**Google #BuildHybridAI 2026 | Environmental Intelligence Platform**
 
-ATMOSYN is a geospatial **Environmental Intelligence Platform** powered by an **Autonomous 6-Step Environmental AI Agent** and **Firebase AI Logic Hybrid Inference (`InferenceMode.PREFER_ON_DEVICE`)**. It unifies a hardened deterministic environmental backend (**FastAPI + Open-Meteo Copernicus CAMS Global + SQLite / Turso `libSQL`**) with a seven-workspace Next.js 16 geospatial interface and browser-side hybrid AI (**on-device Gemini Nano + Cloud Gemini fallback**) across four major African capitals: **Lagos (Nigeria)**, **Abuja (Nigeria)**, **Nairobi (Kenya)**, and **Accra (Ghana)**.
+ATMOSYN is an environmental intelligence platform for exploring air-quality conditions, forecasts, historical trends and regional comparisons across Lagos, Abuja, Nairobi and Accra. It combines a geospatial Next.js interface, a FastAPI data service, Open-Meteo Copernicus Atmosphere Monitoring Service (CAMS) Global data, and an autonomous six-stage investigation workflow using Firebase AI Logic.
 
----
-
-## Live Links *(Pending Public Deployment & Recording)*
-
-- **Public Live Demo URL:** `[Pending — To be added upon Vercel + Render deployment]`
-- **3-Minute YouTube Demonstration Video:** `[Pending — To be added after recording]`
-- **Public GitHub Repository:** `[Pending — To be added after public push]`
-- **Architecture Specification:** [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- **Final Delivery Readiness Report:** [`docs/ATMOSYN_FINAL_DELIVERY_READINESS.md`](docs/ATMOSYN_FINAL_DELIVERY_READINESS.md)
-- **UI/UX Redesign Report:** [`docs/ATMOSYN_UI_REDESIGN_REPORT.md`](docs/ATMOSYN_UI_REDESIGN_REPORT.md)
-- **STEP 5 Inference Fix Report:** [`docs/ATMOSYN_STEP5_FIX_REPORT.md`](docs/ATMOSYN_STEP5_FIX_REPORT.md)
-- **P1 Submission Readiness Audit:** [`docs/ATMOSYN_P1_SUBMISSION_READINESS.md`](docs/ATMOSYN_P1_SUBMISSION_READINESS.md)
+The application is designed around Firebase AI Logic's `InferenceMode.PREFER_ON_DEVICE` configuration, with Gemini Nano on-device inference preferred when supported and Cloud Gemini as a fallback. **In the production and live tests completed for this release, actual prompt inference was verified as `IN_CLOUD`; physical Gemini Nano prompt execution has not yet been verified.** ATMOSYN reports the inference source returned by the SDK rather than assuming that a local model initialization means a prompt ran on-device.
 
 ---
 
-## 1. Seven ATMOSYN Workspaces
+## Live links
 
-ATMOSYN uses a sticky glassmorphic **Geospatial Command Bar** (brand identity, 4-city global selector, Live/Demo toggle, live API indicator, provenance bar, and URL-hash-synced workspace tabs) to organize seven distinct workspaces:
-
-1. **Global Intelligence (`#workspace-global`):** Map-led 8/4 geospatial observatory with an interactive Leaflet map across Lagos, Abuja, Nairobi, and Accra, live active-city AQI readout, 4-city quick switcher, and one-click AI mission launchers.
-2. **AI Mission Control (`#workspace-mission`):** Dedicated autonomous AI agent console showing the live 6-step workflow (`UNDERSTAND → PLAN → GATHER → ANALYSE → REPORT → EXPLAIN`), Firebase AI Logic / Gemini Nano / App Check runtime status pills, explicit `Initialize Local Gemini Nano` control, active `Cancel Investigation` button, executed FastAPI tool ledger, deterministic findings, and the 5-section grounded report.
-3. **Environmental Signals (`#workspace-signals`):** Provenance and cache-freshness telemetry strip, full-width 5-pollutant (`PM2.5`, `PM10`, `NO2`, `O3`, `SO2`) horizontal signal matrix with WHO guideline reference bars, and the 6-domain environmental registry (`4 Operational • 2 Planned`).
-4. **Predictive Intelligence (`#workspace-predictive`):** Deterministic 24-hour Peak Forecast Risk, contiguous elevated-risk windows (`US AQI ≥ 101`), favorable outdoor activity windows, comparative activity planner, 6-metric OLS trend signals, and expandable `Default TTL: 300s` data-quality evidence.
-5. **Historical Intelligence (`#workspace-historical`):** Timezone-aware 7-day, 14-day, and 30-day daily aggregations, 7-day hourly series, and 4-city historical trend comparisons backed by SQLite WAL or Turso (`libSQL`), explicitly distinguishing model-based estimates from physical roadside sensors.
-6. **City Intelligence (`#workspace-cities`):** Side-by-side live US AQI ranking bar chart, 7d/14d/30d historical period mean benchmark, full multi-pollutant comparison matrix across Lagos, Abuja, Nairobi, and Accra, and a one-click **`Run 4-City AI Comparison →`** trigger that launches a genuine 5-tool autonomous investigation in AI Mission Control.
-7. **Intelligence Reports (`#workspace-reports`):** Split-pane auditable dossier archive displaying real session investigations (full 5-section reports, provenance, and 4-city comparative tables) and persisted local history (`localStorage`), with an honest empty state and zero fabricated reports.
-
-### Interface Screenshots
-- **Final Delivery Screenshots (Local, Git-ignored under `artifacts/screenshots/final/`):** 10 verified live captures covering all 7 workspaces, a completed 4-city AI investigation, a single-city investigation, the 5-section report detail, and mobile `375×812` layout.
-- **Tracked Redesign Reference Captures (`docs/screenshots/`):**
-  - [`docs/screenshots/01-global-intelligence.png`](docs/screenshots/01-global-intelligence.png)
-  - [`docs/screenshots/02-environmental-signals.png`](docs/screenshots/02-environmental-signals.png)
-  - [`docs/screenshots/03-predictive-intelligence.png`](docs/screenshots/03-predictive-intelligence.png)
-  - [`docs/screenshots/04-historical-intelligence.png`](docs/screenshots/04-historical-intelligence.png)
-  - [`docs/screenshots/05-city-intelligence.png`](docs/screenshots/05-city-intelligence.png)
-  - [`docs/screenshots/06-ai-mission-control.png`](docs/screenshots/06-ai-mission-control.png)
-  - [`docs/screenshots/07-intelligence-reports.png`](docs/screenshots/07-intelligence-reports.png)
-  - [`docs/screenshots/08-mobile-global-375.png`](docs/screenshots/08-mobile-global-375.png)
+- **Live application:** https://atmosyn-ai.vercel.app
+- **Demo video (YouTube):** https://youtu.be/FrhJuI8ukro
+- **Source code:** https://github.com/Yemmmyc/atmosyn-ai
+- **Backend API:** https://atmosyn-ai.onrender.com
+- **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- **Final delivery readiness:** [docs/ATMOSYN_FINAL_DELIVERY_READINESS.md](docs/ATMOSYN_FINAL_DELIVERY_READINESS.md)
+- **UI redesign report:** [docs/ATMOSYN_UI_REDESIGN_REPORT.md](docs/ATMOSYN_UI_REDESIGN_REPORT.md)
+- **STEP 5 inference fix report:** [docs/ATMOSYN_STEP5_FIX_REPORT.md](docs/ATMOSYN_STEP5_FIX_REPORT.md)
+- **Submission readiness audit:** [docs/ATMOSYN_P1_SUBMISSION_READINESS.md](docs/ATMOSYN_P1_SUBMISSION_READINESS.md)
 
 ---
 
-## 2. Autonomous 6-Step Agent & Strict 5-Section Contract
+## The problem and our approach
 
-Every investigation in [`frontend/src/lib/environmentalAgent.ts`](frontend/src/lib/environmentalAgent.ts) executes six sequential, auditable steps:
-1. **`STEP 1 — UNDERSTAND`:** Classifies the objective (`Ask ATMOSYN`, `Daily Activity Planner`, `Pollutant Education`, or `4-City Regional Comparison`), resolves spatial scope, and detects unconnected environmental domains (weather, climate, water, soil, noise, indoor sensors).
-2. **`STEP 2 — PLAN`:** Selects bounded FastAPI verification tools (`3` tools for single-city analysis; `5` tools for 4-city comparison).
-3. **`STEP 3 — GATHER`:** Sequentially calls verified FastAPI endpoints (`/api/v1/air-quality`, `/api/v1/air-quality/intelligence`, `/api/v1/air-quality/history`, `/api/v1/air-quality/history/compare`) and records HTTP status and latency (`ms`) per tool.
-4. **`STEP 4 — ANALYSE`:** Deterministically computes `currentUsAqi - hist7dAvg`, 24-hour Peak Forecast Risk, and optimal outdoor windows before invoking any AI model.
-5. **`STEP 5 — REPORT`:** Synthesizes the 5-section JSON report via **Firebase AI Logic (`InferenceMode.PREFER_ON_DEVICE`)** with bounded 25-second timeouts and full `AbortSignal` cancellation.
-6. **`STEP 6 — EXPLAIN`:** Publishes the executed tool ledger, authentic `ON_DEVICE` vs `IN_CLOUD` badge, latency, missing-data disclosures, and CAMS Global spatial/temporal model boundaries.
+Air-quality information can be difficult to interpret when current conditions, forecasts, historical context and regional comparisons are separated across different sources. ATMOSYN brings these views together and uses a structured AI workflow to explain the available environmental data, show its provenance and disclose model limitations.
 
-Every completed report enforces five mandatory sections (`FIVE_SECTION_RESPONSE_SCHEMA`):
-1. `verified_data_summary`
-2. `forecast_context`
-3. `ai_interpretation`
-4. `general_health_guidance` *(general informational precautions only; never medical advice)*
-5. `model_limitations_notice`
+ATMOSYN currently supports four African cities:
+
+- Lagos, Nigeria
+- Abuja, Nigeria
+- Nairobi, Kenya
+- Accra, Ghana
+
+The environmental provider is Open-Meteo's CAMS Global model data. These are regional atmospheric model estimates, not readings from roadside or indoor physical sensor networks.
+
+## Seven workspaces
+
+ATMOSYN organizes its capabilities into seven workspaces:
+
+1. **Global Intelligence** — A map-led view of the four supported cities, active-city air-quality summary, city switching and AI investigation launch points.
+2. **AI Mission Control** — The autonomous agent console, showing investigation stages, executed backend tools, inference-source status, cancellation controls and the structured report.
+3. **Environmental Signals** — Current pollutant signals for PM2.5, PM10, NO₂, O₃ and SO₂, with provenance and data-freshness context.
+4. **Predictive Intelligence** — A 24-hour forecast view, elevated-risk periods, outdoor activity windows and trend indicators.
+5. **Historical Intelligence** — Historical aggregations and trend comparisons for supported periods, with model-data caveats.
+6. **City Intelligence** — Side-by-side city comparisons, pollutant summaries and a multi-city AI investigation workflow.
+7. **Intelligence Reports** — Current-session dossiers and locally persisted investigation history. Full reports generated after the dossier-persistence update can be reopened from local history in the same browser.
+
+### Screenshots
+
+The repository includes approved screenshots under [`docs/screenshots/`](docs/screenshots/):
+
+- [Global Intelligence](docs/screenshots/01-global-intelligence.png)
+- [Environmental Signals](docs/screenshots/02-environmental-signals.png)
+- [Predictive Intelligence](docs/screenshots/03-predictive-intelligence.png)
+- [Historical Intelligence](docs/screenshots/04-historical-intelligence.png)
+- [City Intelligence](docs/screenshots/05-city-intelligence.png)
+- [AI Mission Control](docs/screenshots/06-ai-mission-control.png)
+- [Intelligence Reports](docs/screenshots/07-intelligence-reports.png)
+- [Mobile Global Intelligence (375px)](docs/screenshots/08-mobile-global-375.png)
 
 ---
 
-## 3. Firebase AI Logic Hybrid Inference & App Check
+## Autonomous six-stage investigation
 
-Implemented in [`frontend/src/lib/firebase.ts`](frontend/src/lib/firebase.ts) and [`frontend/src/lib/hybridAssistant.ts`](frontend/src/lib/hybridAssistant.ts) using the official **Firebase Web SDK (`firebase@12.19.0`, `firebase/ai`)**:
+The frontend agent in `frontend/src/lib/environmentalAgent.ts` coordinates each investigation through six stages:
 
-- **Natural `InferenceMode.PREFER_ON_DEVICE` Routing:** `getHybridGenerativeModel()` configures `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE, inCloudParams, onDeviceParams })`. When Chrome reports Gemini Nano as `"available"`, inference runs on-device; when `"downloadable"`, `"downloading"`, `"unavailable"`, or `"unsupported"`, Firebase AI Logic routes directly to Cloud Gemini (`gemini-3.5-flash-lite`) without blocking `STEP 5` on a multi-gigabyte download.
-- **Explicit Local Initialization (`model.initializeDeviceModel()`):** Local Gemini Nano download/preparation is triggered explicitly by the user via the **`Initialize Local Gemini Nano`** button (`initializeLocalGeminiNanoModel()`), streaming progress (`0%–100%`) without manual `window.LanguageModel.create()` calls.
-- **Bounded Timeouts & Cancellation:** On-device and cloud inference calls each enforce a **25-second timeout** and honour `AbortSignal`. On-device timeouts fall back automatically to Cloud Gemini; explicit user cancellation (`Cancel Investigation`) stops immediately and never triggers cloud fallback.
-- **Authentic `inferenceSource` Reporting:** Reads `result.response.inferenceSource` directly from the SDK response (`ON_DEVICE` vs `IN_CLOUD`) alongside wall-clock latency (`ms`).
-- **Firebase App Check (`ReCaptchaEnterpriseProvider`):** Initialized strictly before `getAI(app, { backend: new GoogleAIBackend() })` when `NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` is configured, with localhost-only `self.FIREBASE_APPCHECK_DEBUG_TOKEN` support in local development. Never uses fake placeholder site keys or `CustomProvider` mock tokens.
+1. **UNDERSTAND** — Interprets the user's objective and identifies the selected city or comparison scope.
+2. **PLAN** — Selects the relevant bounded data-retrieval tools.
+3. **GATHER** — Calls the FastAPI endpoints and records tool outcomes and timing.
+4. **ANALYSE** — Computes deterministic comparisons and forecast context from retrieved data.
+5. **REPORT** — Uses Firebase AI Logic to generate a structured explanation, with bounded execution time and cancellation handling.
+6. **EXPLAIN** — Presents the report, tool trace, inference source and data limitations.
 
-> **Hardware Verification Disclosure:** Automated Playwright E2E tests execute the real `firebase/ai` v12.19.0 SDK against a simulated `window.LanguageModel` and mocked cloud endpoints, and live local tests confirm real Cloud Gemini (`IN_CLOUD`) execution. **Physical on-device Gemini Nano execution on Desktop Chrome 139+ hardware has not yet been verified on physical test hardware.**
+Reports use five sections:
+
+- Verified Provider Data
+- Forecast Data (Future Hours Only)
+- AI Interpretation
+- General Health Guidance (Non-Medical)
+- Model Limitations Notice
+
+The AI interpretation is grounded in the data gathered by the workflow. Health-related content is general environmental information, not medical advice.
+
+## Firebase AI Logic and hybrid inference
+
+ATMOSYN integrates the Firebase Web SDK's `firebase/ai` functionality and configures the model with `InferenceMode.PREFER_ON_DEVICE`.
+
+- **Preferred mode:** On-device inference where the browser, device and model availability support it.
+- **Fallback:** Cloud Gemini (`gemini-3.5-flash-lite`) when on-device inference is unavailable or cannot be used.
+- **Local model preparation:** The interface provides an explicit control to initialize or prepare the local Gemini Nano model.
+- **Inference reporting:** The application reads the inference source from the SDK response and displays `ON_DEVICE` or `IN_CLOUD`.
+- **Timeout and cancellation:** The report-generation path uses bounded timeouts and supports user cancellation.
+
+**Verification disclosure:** The release verification confirmed real Firebase AI Logic cloud inference (`IN_CLOUD`). The Gemini Nano initialization UI reported the local model as ready in testing, but subsequent prompt responses still reported `IN_CLOUD`. Therefore this README does not claim that on-device prompt inference has been demonstrated.
+
+### Firebase App Check
+
+The frontend supports Firebase App Check using `ReCaptchaEnterpriseProvider` when `NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` is configured. **The production deployment was observed with App Check unconfigured.** A valid reCAPTCHA Enterprise site key and the corresponding Firebase configuration are still required before production App Check can be considered configured or enforced. Do not put debug tokens in production.
 
 ---
 
-## 4. Technology Stack
+## Data sources, interpretation and limitations
+
+- **Provider:** Open-Meteo Air Quality API using Copernicus CAMS Global model data.
+- **Geographic scope:** Four configured city locations in Nigeria, Kenya and Ghana.
+- **Spatial resolution:** Approximately 0.4° (around 45 km) regional grid resolution.
+- **Native temporal resolution:** Three-hourly model data, represented through hourly API timestamps/interpolation.
+- **Interpretation:** Values represent atmospheric model estimates for a regional grid. They are not direct measurements from a local roadside, building or indoor air-quality sensor.
+- **Forecasts:** Forecast values are presented as future model context and should not be treated as guaranteed outcomes.
+- **Domain scope:** Operational functionality is focused on air-quality, risk/forecast, historical and spatial comparison. Other environmental domains shown as planned are not connected to live data providers.
+
+---
+
+## Technology stack
 
 | Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | Next.js `16.4.6` (App Router, webpack), React `18.3.1`, TypeScript `5.6.2`, Tailwind CSS `3.4.13`, `Space Grotesk` / `Inter` / `JetBrains Mono`, Leaflet `1.9.4` |
-| **Hybrid AI & Security** | Firebase Web SDK (`firebase@12.19.0`), Firebase AI Logic (`firebase/ai`, `GoogleAIBackend`, `InferenceMode.PREFER_ON_DEVICE`), Firebase App Check (`ReCaptchaEnterpriseProvider`), Gemini Nano + Cloud Gemini (`gemini-3.5-flash-lite`) |
-| **Backend** | Python `3.12`, FastAPI, Uvicorn, Pydantic v2, `pydantic-settings`, `httpx`, `SingleFlightTTLCache`, process-wide Open-Meteo concurrency gate (`open_meteo_gate.py`) |
-| **Data & Persistence** | Open-Meteo Air Quality API (Copernicus CAMS Global), stdlib `sqlite3` (WAL mode), optional Turso / `libSQL` Hrana v2 HTTP pipeline |
-| **Testing & QA** | `pytest` (`153` backend tests), Playwright (`@playwright/test`, `20` E2E + responsive tests), `@axe-core/playwright` (WCAG 2.1 A/AA) |
+|---|---|
+| Frontend | Next.js 16, React 18, TypeScript, Tailwind CSS, Leaflet |
+| AI | Firebase AI Logic, Firebase Web SDK, `InferenceMode.PREFER_ON_DEVICE`, Gemini Nano preference, Cloud Gemini fallback |
+| Backend | Python 3.12, FastAPI, Uvicorn, Pydantic v2, HTTPX |
+| Environmental data | Open-Meteo Air Quality API, Copernicus CAMS Global |
+| Persistence | SQLite in WAL mode; optional Turso/libSQL adapter |
+| Quality | pytest, TypeScript, Next.js production build, Playwright, axe-core |
 
 ---
 
-## 5. Installation & Environment Configuration (Names Only — Never Commit Secrets)
+## Repository structure
 
-### Setup (Windows PowerShell)
+```text
+atmosyn-ai/
+├── backend/
+│   ├── app/
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+├── frontend/
+│   ├── src/
+│   ├── e2e/
+│   ├── package.json
+│   └── .env.example
+├── docs/
+│   ├── screenshots/
+│   ├── ARCHITECTURE.md
+│   └── ATMOSYN_*.md
+├── LICENSE
+└── README.md
+```
+
+---
+
+## Local setup (Windows PowerShell)
+
+### Prerequisites
+
+- Python 3.12
+- Node.js and npm
+- Git
+
+### 1. Configure the backend
+
 ```powershell
-# Backend
 cd C:\Projects\atmosyn-ai\backend
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 Copy-Item .env.example .env
+```
 
-# Frontend
+### 2. Configure the frontend
+
+```powershell
 cd C:\Projects\atmosyn-ai\frontend
 npm.cmd install
 Copy-Item .env.example .env.local
 ```
 
-### Frontend Environment Variables (`frontend/.env.local`)
-| Variable Name | Required | Purpose |
-| :--- | :---: | :--- |
-| `NEXT_PUBLIC_API_BASE_URL` | Yes | FastAPI backend URL (local default: `http://127.0.0.1:8000`) |
-| `NEXT_PUBLIC_FIREBASE_API_KEY` | Yes | Firebase Web App public API key |
-| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Yes | Firebase Auth domain (`<project-id>.firebaseapp.com`) |
-| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Yes | Firebase project ID |
-| `NEXT_PUBLIC_FIREBASE_APP_ID` | Yes | Firebase Web App ID |
-| `NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` | Recommended | Score-based Google Cloud reCAPTCHA Enterprise site key for App Check |
-| `NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN` | Local Only | Localhost-only debug flag (`true` or registered UUID); **never set in production** |
-| `NEXT_PUBLIC_FIREBASE_CLOUD_GEMINI_MODEL` | Optional | Cloud fallback model (default: `gemini-3.5-flash-lite`) |
+### 3. Configure environment variables
 
-### Backend Environment Variables (`backend/.env`)
-| Variable Name | Default | Purpose |
-| :--- | :--- | :--- |
-| `ATMOSYN_ENVIRONMENT` | `development` | Runtime environment (`development` / `production`) |
-| `ATMOSYN_ALLOWED_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | Comma-separated allowed CORS origins |
-| `ATMOSYN_OPEN_METEO_CACHE_TTL_SECONDS` | `300` | Live Open-Meteo in-memory cache TTL (seconds) |
-| `ATMOSYN_OPEN_METEO_STALE_MAX_AGE_SECONDS` | `10800` | Maximum stale-cache fallback window (3 hours) |
-| `ATMOSYN_OPEN_METEO_MIN_REQUEST_INTERVAL_MS` | `200` | Minimum pacing between outbound Open-Meteo requests |
-| `ATMOSYN_OPEN_METEO_MAX_RETRIES` | `2` | Bounded retries for HTTP `429` and transient `5xx` |
-| `ATMOSYN_OPEN_METEO_BATCH_WARM_ENABLED` | `true` | Single-request 4-city multi-coordinate batch warming |
-| `ATMOSYN_HISTORY_DB_PATH` | `data/atmosyn_history.db` | Local SQLite WAL historical database (Git-ignored) |
-| `ATMOSYN_TURSO_DATABASE_URL` | *(unset)* | Optional Turso (`libsql://` or `https://`) URL for persistent cloud storage |
-| `ATMOSYN_TURSO_AUTH_TOKEN` | *(unset)* | Optional Turso auth token (paired with `ATMOSYN_TURSO_DATABASE_URL`) |
-| `GEMINI_API_KEY` | *(unset)* | Optional legacy server-side `/api/v1/assistant/ask` key (unused by client Firebase AI Logic) |
+Set the values in the local environment files. Do not commit `.env` or `.env.local`, and do not paste credentials into public issue trackers or documentation.
 
----
+**Frontend (`frontend/.env.local`)**
 
-## 6. Local Startup Instructions (Windows PowerShell)
+| Variable | Purpose |
+|---|---|
+| `NEXT_PUBLIC_API_BASE_URL` | FastAPI base URL; local default `http://127.0.0.1:8000` |
+| `NEXT_PUBLIC_FIREBASE_API_KEY` | Firebase web app configuration |
+| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | Firebase authentication domain |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | Firebase project identifier |
+| `NEXT_PUBLIC_FIREBASE_APP_ID` | Firebase web app identifier |
+| `NEXT_PUBLIC_FIREBASE_CLOUD_GEMINI_MODEL` | Cloud fallback model; configured as `gemini-3.5-flash-lite` |
+| `NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` | reCAPTCHA Enterprise site key for App Check; required to configure App Check |
+| `NEXT_PUBLIC_FIREBASE_APPCHECK_DEBUG_TOKEN` | Local development only; never use as a production setting |
+
+**Backend (`backend/.env`)**
+
+| Variable | Purpose |
+|---|---|
+| `ATMOSYN_ENVIRONMENT` | Runtime environment, such as `development` or `production` |
+| `ATMOSYN_ALLOWED_ORIGINS` | Comma-separated frontend origins permitted by CORS |
+| `ATMOSYN_OPEN_METEO_CACHE_TTL_SECONDS` | Live provider cache lifetime |
+| `ATMOSYN_OPEN_METEO_STALE_MAX_AGE_SECONDS` | Maximum age allowed for stale-cache fallback |
+| `ATMOSYN_OPEN_METEO_MIN_REQUEST_INTERVAL_MS` | Minimum pacing between provider requests |
+| `ATMOSYN_OPEN_METEO_MAX_RETRIES` | Bounded retries for transient provider errors |
+| `ATMOSYN_OPEN_METEO_BATCH_WARM_ENABLED` | Enables multi-city batch cache warming |
+| `ATMOSYN_HISTORY_DB_PATH` | Local SQLite history database path |
+| `ATMOSYN_TURSO_DATABASE_URL` | Optional Turso/libSQL database URL |
+| `ATMOSYN_TURSO_AUTH_TOKEN` | Optional Turso authentication token; keep secret |
+| `GEMINI_API_KEY` | Optional legacy backend assistant integration; frontend investigations use Firebase AI Logic |
+
+Use the `.env.example` files as the authoritative source for the complete variable names and defaults in the current checkout.
+
+### 4. Start the application
+
+Open two PowerShell terminals.
+
+**Terminal 1 — Backend**
 
 ```powershell
-# 1. Start FastAPI Backend (Single Worker — Port 8000)
 cd C:\Projects\atmosyn-ai\backend
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
 
-# 2. Start Next.js Frontend (Port 3000)
+**Terminal 2 — Frontend**
+
+```powershell
 cd C:\Projects\atmosyn-ai\frontend
 npm.cmd run dev
 ```
-- Frontend UI: `http://localhost:3000`
-- Backend Health Check: `http://127.0.0.1:8000/api/v1/health`
 
-> **Single-Worker Requirement:** `_UPSTREAM_LOCK`, `_BATCH_COORDINATION_LOCK`, and `SingleFlightTTLCache` instances are process-local in-memory primitives. Production deployments must run a single Uvicorn worker (`--workers 1`) to enforce `max_active == 1` outbound Open-Meteo concurrency and shared caching.
+Open:
+
+- Frontend: http://localhost:3000
+- Backend health endpoint: http://127.0.0.1:8000/api/v1/health
+
+The backend's provider coordination and cache controls are process-local. Production should retain the documented single-worker deployment configuration so those controls are shared within one process.
 
 ---
 
-## 7. Testing Instructions & Latest Verified Results
+## Testing
+
+Run the backend tests:
 
 ```powershell
-# 1. Backend pytest regression suite
 cd C:\Projects\atmosyn-ai\backend
 .\.venv\Scripts\python.exe -m pytest -v
+```
 
-# 2. Frontend TypeScript check & production build
+Run frontend type checking and production build:
+
+```powershell
 cd C:\Projects\atmosyn-ai\frontend
 npx.cmd tsc --noEmit
 npm.cmd run build
+```
 
-# 3. Frontend Playwright E2E + Hybrid AI + Responsive + WCAG 2.1 A/AA suite
+Run Playwright end-to-end tests:
+
+```powershell
+cd C:\Projects\atmosyn-ai\frontend
 npx.cmd playwright test --workers=2
 ```
 
-### Latest Verified Command Results (November 30, 2026)
-- **Backend `pytest` Suite:** **`153 / 153 passed`** (`0` failures, `89.61s`).
-- **Frontend TypeScript (`tsc --noEmit`):** **`0` errors**.
-- **Frontend Production Build (`next build --webpack`):** **Succeeded** (`Next.js 16.4.6`, `3/3` static routes prerendered).
-- **Playwright Full E2E + Responsive + WCAG 2.1 A/AA Suite:** **`20 / 20 passed`** (`2.8m`, `0` failures, `0` axe-core violations across Global Intelligence, Environmental Signals, AI Mission Control, City Intelligence, and Mobile `375×812`).
-- **Live End-to-End Verification (`http://localhost:3000` + `http://127.0.0.1:8000`):** Verified genuine 4-city AI investigation (`5/5` tools succeeded, `Total Pipeline: 5651 ms`, authentic `IN_CLOUD` badge, `3727 ms` inference latency) and single-city investigation (`3/3` tools, `IN_CLOUD`, `2901 ms`), with `0` console/page errors.
+### Verified results
+
+The following results were recorded during the November 30, 2026 release verification:
+
+- **Backend regression suite:** 153/153 tests passed.
+- **Frontend TypeScript check:** 0 errors.
+- **Next.js production build:** succeeded.
+- **Playwright suite:** 20/20 tests passed, with 0 axe-core violations in the recorded run.
+- **Live investigation:** single-city and four-city workflows completed using real backend data and Firebase AI Logic cloud inference (`IN_CLOUD`).
+- **Persisted report retrieval fix:** after the Intelligence Reports dossier persistence change, frontend type checking and production build passed, and the existing 20-test Playwright suite passed. Newly generated reports are stored in browser local storage for reopening; older summary-only history entries do not contain a full dossier.
+
+These are recorded test results, not a guarantee that every environment or third-party service will behave identically.
 
 ---
 
-## 8. Known Limitations
+## Known limitations and responsible-use notes
 
-1. **Atmospheric Model Resolution:** Open-Meteo CAMS Global outputs represent ~0.4° (~45 km) regional grid cells (3-hourly native resolution interpolated to 1-hourly timestamps), not physical roadside or indoor sensors.
-2. **Physical Gemini Nano Hardware Verification:** Physical on-device Gemini Nano execution on Desktop Chrome 139+ has not yet been verified on physical test hardware.
-3. **App Check Production Site Key:** `NEXT_PUBLIC_RECAPTCHA_ENTERPRISE_SITE_KEY` must be configured before enabling Firebase App Check enforcement in production.
-4. **Canonical City & Domain Scope:** Live telemetry covers Lagos, Abuja, Nairobi, and Accra across 4 operational air-quality/risk/historical/spatial domains. Weather meteorology and long-term climate intelligence are planned modules with no live provider connected.
-5. **Non-Medical Scope:** Health guidance is general informational environmental advice only.
+1. **Regional model estimates:** CAMS Global data is approximately 0.4° (~45 km) resolution with three-hourly native model resolution. It is not a substitute for local physical monitoring stations or indoor sensors.
+2. **On-device inference:** The app is configured to prefer on-device inference, but physical Gemini Nano prompt execution has not been verified. Verified prompt runs returned `IN_CLOUD`.
+3. **Production App Check:** App Check was observed as unconfigured in the production interface. Configure the reCAPTCHA Enterprise site key and verify Firebase App Check before describing production App Check as active.
+4. **Historical persistence:** Local browser history is stored in `localStorage`. The backend supports SQLite and an optional Turso/libSQL adapter; the presence of a healthy API response alone does not establish that a particular deployment is using Turso.
+5. **Coverage:** The configured live city set is Lagos, Abuja, Nairobi and Accra. Other environmental domains and additional cities require provider/data integration before they can be described as operational.
+6. **Health information:** Guidance is general environmental information only and is not medical diagnosis or treatment advice.
 
 ---
 
-## 9. Licence
+## Licence
 
-Licensed under the **MIT License**. See [`LICENSE`](LICENSE) for full terms.
+ATMOSYN is released under the MIT License. See [LICENSE](LICENSE).
