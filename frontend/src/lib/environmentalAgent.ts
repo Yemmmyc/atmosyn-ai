@@ -54,6 +54,7 @@ import {
 } from "@/types/dashboard";
 
 const RECENT_INVESTIGATIONS_STORAGE_KEY = "atmosyn_recent_investigations_v1";
+const SAVED_DOSSIERS_STORAGE_KEY = "atmosyn_saved_dossiers_v1";
 const MAX_SAVED_INVESTIGATIONS = 6;
 
 const UNSUPPORTED_DOMAIN_PATTERNS: Array<{
@@ -720,6 +721,28 @@ export function loadRecentInvestigations(): SavedInvestigationSummary[] {
   }
 }
 
+export function loadSavedInvestigationById(
+  investigationId: string
+): AssistantResponse | null {
+  if (typeof window === "undefined") return null;
+
+  try {
+    const raw = window.localStorage.getItem(SAVED_DOSSIERS_STORAGE_KEY);
+    if (!raw) return null;
+
+    const saved = JSON.parse(raw);
+    const response = saved[investigationId] as AssistantResponse | undefined;
+
+    if (response?.investigation?.investigationId !== investigationId) {
+      return null;
+    }
+
+    return response;
+  } catch {
+    return null;
+  }
+}
+
 export function saveRecentInvestigationSummary(
   response: AssistantResponse
 ): SavedInvestigationSummary[] {
@@ -757,9 +780,31 @@ export function saveRecentInvestigationSummary(
       RECENT_INVESTIGATIONS_STORAGE_KEY,
       JSON.stringify(updated)
     );
+
+    try {
+      const rawDossiers = window.localStorage.getItem(
+        SAVED_DOSSIERS_STORAGE_KEY
+      );
+      const dossiers = rawDossiers ? JSON.parse(rawDossiers) : {};
+
+      dossiers[trace.investigationId] = response;
+
+      const retainedDossiers = Object.fromEntries(
+        updated
+          .filter((item) => dossiers[item.investigationId])
+          .map((item) => [item.investigationId, dossiers[item.investigationId]])
+      );
+
+      window.localStorage.setItem(
+        SAVED_DOSSIERS_STORAGE_KEY,
+        JSON.stringify(retainedDossiers)
+      );
+    } catch (storageError) {
+      console.warn("ATMOSYN could not persist the full dossier:", storageError);
+    }
+
     return updated;
   } catch {
     return [];
   }
 }
-

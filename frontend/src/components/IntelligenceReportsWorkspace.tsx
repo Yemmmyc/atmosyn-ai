@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { loadRecentInvestigations } from "@/lib/environmentalAgent";
+import {
+  loadRecentInvestigations,
+  loadSavedInvestigationById,
+} from "@/lib/environmentalAgent";
 import { AssistantResponse, SavedInvestigationSummary } from "@/types/dashboard";
 
 export interface SessionInvestigationEntry {
@@ -21,6 +24,8 @@ export default function IntelligenceReportsWorkspace({
   onLaunchMission,
 }: IntelligenceReportsWorkspaceProps) {
   const [persistedSummaries, setPersistedSummaries] = useState<SavedInvestigationSummary[]>([]);
+  const [persistedResponse, setPersistedResponse] =
+    useState<AssistantResponse | null>(null);
   const [selectedReportId, setSelectedReportId] = useState<string | null>(
     sessionReports[0]?.id ?? null
   );
@@ -38,8 +43,19 @@ export default function IntelligenceReportsWorkspace({
     }
   }, [sessionReports, selectedReportId]);
 
-  const activeEntry =
-    sessionReports.find((r) => r.id === selectedReportId) ?? sessionReports[0] ?? null;
+  const activeSessionEntry =
+    sessionReports.find((r) => r.id === selectedReportId) ?? null;
+
+  const activeEntry: SessionInvestigationEntry | null =
+    activeSessionEntry ??
+    (persistedResponse
+      ? {
+          id: persistedResponse.investigation?.investigationId ?? "",
+          question: persistedResponse.question,
+          locationDisplayName: persistedResponse.location.display_name,
+          response: persistedResponse,
+        }
+      : null);
 
   return (
     <section
@@ -114,7 +130,10 @@ export default function IntelligenceReportsWorkspace({
                       <button
                         key={entry.id}
                         type="button"
-                        onClick={() => setSelectedReportId(entry.id)}
+                        onClick={() => {
+                          setSelectedReportId(entry.id);
+                          setPersistedResponse(null);
+                        }}
                         className={`w-full text-left rounded-xl border p-3 transition-colors ${
                           active
                             ? "bg-[#8057E8]/20 border-[#8057E8]"
@@ -148,27 +167,43 @@ export default function IntelligenceReportsWorkspace({
                   Local Persisted History ({persistedSummaries.length})
                 </div>
                 <div className="space-y-2">
-                  {persistedSummaries.map((item) => (
-                    <div
-                      key={item.investigationId}
-                      className="rounded-xl bg-[#171329]/80 border border-theme-border p-3 space-y-1 text-xs"
-                    >
-                      <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
-                        <span className="text-[#35D9F2] font-bold">
-                          {item.locationDisplayName}
-                        </span>
-                        <span className="text-[#B7A3F5]">
-                          {item.inferenceSource} • {item.toolsExecutedCount} tools
-                        </span>
-                      </div>
-                      <p className="font-semibold text-[#F3F1FA] line-clamp-2">
-                        “{item.objective}”
-                      </p>
-                      <p className="text-[11px] text-theme-muted line-clamp-2">
-                        {item.headlineFinding}
-                      </p>
-                    </div>
-                  ))}
+                  {persistedSummaries.map((item) => {
+                    const active = selectedReportId === item.investigationId;
+
+                    return (
+                      <button
+                        key={item.investigationId}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => {
+                          setSelectedReportId(item.investigationId);
+                          setPersistedResponse(
+                            loadSavedInvestigationById(item.investigationId)
+                          );
+                        }}
+                        className={`w-full text-left rounded-xl border p-3 space-y-1 transition-colors ${
+                          active
+                            ? "bg-[#8057E8]/20 border-[#8057E8]"
+                            : "bg-[#171329]/80 border-theme-border hover:border-[#B7A3F5]/50"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 font-mono text-[10px]">
+                          <span className="text-[#35D9F2] font-bold">
+                            {item.locationDisplayName}
+                          </span>
+                          <span className="text-[#B7A3F5]">
+                            {item.inferenceSource} • {item.toolsExecutedCount} tools
+                          </span>
+                        </div>
+                        <p className="font-semibold text-[#F3F1FA] line-clamp-2">
+                          “{item.objective}”
+                        </p>
+                        <p className="text-[11px] text-theme-muted line-clamp-2">
+                          {item.headlineFinding}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             )}
@@ -294,4 +329,3 @@ export default function IntelligenceReportsWorkspace({
     </section>
   );
 }
-
